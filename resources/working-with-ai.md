@@ -6,6 +6,8 @@ how to actually drive claude code (or codex) across the sprint without getting "
 
 **time to read:** 10 mins. it will save you 3 hours.
 
+**using codex?** most of this applies — iterations, feature docs, the scope discipline. where claude code uses `CLAUDE.md`, codex uses `AGENTS.md` (same format, different filename — codex reads `AGENTS.md` from the project root). `/clear` becomes exit + restart. these equivalents are noted inline. see [codex setup](./codex-setup.md) for full tool differences.
+
 ---
 
 ## why this way
@@ -37,6 +39,24 @@ each time you sit down to build:
 5. **commit** — one iteration, one commit. update the feature doc if the plan shifted. then pick the next one.
 
 repeat until you have a demo.
+
+---
+
+## if you don't have an idea yet
+
+don't skip the ideation step. if you show up wednesday without a locked idea, start here before you touch code:
+
+```
+let's do ideation. i'll answer four questions:
+1. who has this problem? (a real person, not "users")
+2. what do they do today?
+3. what's the painful part?
+4. what's the "finally" moment when this works?
+```
+
+answer each one out loud. if you can't name a real person for #1, the idea isn't there yet. try a different angle or pick a different problem.
+
+the feature doc's `## problem` section is where these answers land. once that's filled out, the iterations write themselves.
 
 ---
 
@@ -172,6 +192,27 @@ run the script. terminal prints one sentence like "you spent tuesday nuking css 
 prompt engineering, tone tuning, multi-week comparison, caching, rate limits, storage. just: commits in, sentence out.
 ```
 
+### good frontend iteration
+
+```md
+### iteration 2: render the week-summary on a page (~45 min)
+
+show the sentence from iteration 1 on a real page. no styling beyond readable.
+
+**what it adds:**
+- `app/page.tsx` — calls the convex query, renders the summary sentence
+- `convex/summaries.ts` — query that returns the latest summary from the table
+
+**test:**
+open localhost:3000. the page shows the sentence from iteration 1. refresh — still there.
+hard-refresh with cache clear — still there.
+
+**defers:**
+styling, layout, multiple weeks, loading states, error states. one page, one sentence, from the database.
+```
+
+frontend iterations test differently than scripts. "open localhost, see X, refresh, still X" is a valid test line. "it looks good" is not — save polish for a later iteration.
+
 ### bad iteration (don't do this)
 
 ```md
@@ -233,6 +274,17 @@ build the first bullet. stop after writing the file. do not continue to bullet 2
 
 it will try to power through all 5 bullets. don't let it. chunk-at-a-time lets you catch drift early.
 
+### 3.5. read what it wrote
+
+after each chunk, open the file and read it. you don't need to understand every line, but you should be able to explain what the file does in one sentence. if you can't:
+
+```
+explain what this file does in 3 sentences. what's the input, what's the output,
+what's the main function?
+```
+
+this is how you learn. the weekender isn't about shipping a black box — it's about building something you understand well enough to change on your own next week.
+
 ### 4. verify against the `test:` line
 
 after each chunk, run the test from the iteration doc. if it passes, commit. if it doesn't, **before** you ask claude to fix, re-read the iteration: is the test still the right bar? half of "bugs" are scope creep hiding as errors.
@@ -243,9 +295,83 @@ one iteration, one commit, one-line message: `iteration 1: week-summary script w
 
 ---
 
+## when the test fails
+
+the test will fail. here's how to not lose 45 minutes on it.
+
+**give claude the error, not a description of the error.**
+
+- ❌ "it's not working"
+- ❌ *screenshot of the terminal*
+- ✅ copy-paste the full error message and stack trace into the chat
+
+```
+the test for iteration 1 failed. here's the error:
+
+<paste the full error + stack trace here>
+
+the relevant file is scripts/summarize-week.ts. fix this specific error.
+do not refactor or change anything else.
+```
+
+the "do not refactor or change anything else" line matters. without it, claude will "fix" the error by rewriting half the file.
+
+**for frontend bugs — describe what you see vs. what you expected:**
+
+```
+iteration 2 test: open localhost:3000, see the summary sentence.
+what i see: blank white page, no errors in terminal.
+check the browser console (cmd+option+j) and tell me what's wrong.
+```
+
+if you can drag a screenshot into the chat, do that instead of describing. claude code can read images.
+
+**if the same error comes back twice:** the model is guessing. give it more context:
+
+```
+same error again. read convex/summaries.ts and app/page.tsx together.
+what's the mismatch?
+```
+
+**if you're stuck for 15+ minutes on one error:** commit what works, skip the broken part, move to the next iteration. you can come back. a stuck sprint is worse than a skipped step.
+
+---
+
+## session management
+
+**start a fresh session for each iteration.** in claude code, type `/clear`. in codex, exit the session (`ctrl+c`) and run `codex` again from your project folder — codex reads your files fresh each time, so a new session picks up all your committed changes automatically.
+
+**don't run marathon sessions.** after 30-40 back-and-forth messages, the model starts losing track of which files exist and what state the code is in. if things feel off — it's suggesting changes to files it already changed, or forgetting what it just built — restart and hand it the feature doc again.
+
+**the restart pattern:**
+
+claude code:
+```
+/clear
+```
+
+codex:
+```
+ctrl+c
+codex
+```
+
+then (same in both):
+
+```
+read docs/features/<name>.md. we just finished iteration N.
+the code is committed and working. propose the plan for iteration N+1.
+```
+
+this is cheap. context is free. your time isn't.
+
+---
+
 ## generating a good claude.md
 
 `CLAUDE.md` at the project root is a permanent instruction file. claude code reads it every session. it's how you stop repeating yourself ("don't add dashboards", "use convex not a rest api", "never install a router library").
+
+**codex users:** the equivalent file is `AGENTS.md`. same content, same format, different filename. codex reads `AGENTS.md` from the project root. everywhere below that says `CLAUDE.md`, create `AGENTS.md` instead.
 
 ### what goes in
 
@@ -292,6 +418,8 @@ this is where taste goes. examples of rules worth writing, in pranav's voice:
 - **defers are defers.** if an iteration says defers X, do not add X. do not suggest adding X.
 - **specific data > generic copy.** "₹47,000 standup cost" beats "expensive meetings". always.
 - **no new dependencies without approval.** every `npm install` must be called out first.
+- **convex schema first.** define the table in `convex/schema.ts` before writing mutations or queries against it. no ad-hoc `db.insert()` calls into undefined tables.
+- **no REST endpoints.** convex queries and mutations replace `fetch("/api/...")`. if claude creates a next.js api route for data, delete it and use a convex function instead.
 
 write the rules *after* you've been frustrated by the model once. "claude keeps adding a dashboard" → rule #1 is now "no dashboards".
 
@@ -382,6 +510,9 @@ watch for these. they are the weekender-killers.
 - code written before a plan was proposed
 - abstractions justified by "for future extension"
 - a markdown file it wrote that wasn't in the plan
+- a next.js api route or REST endpoint for something convex already handles
+- `fetch("/api/...")` anywhere — convex queries and mutations replace this entirely
+- forgetting that `npx convex dev` needs to be running in a separate terminal
 
 **what to say back:**
 
@@ -401,6 +532,50 @@ if it keeps drifting across multiple turns:
 ```
 
 start a fresh claude session. hand it the feature doc again. it was probably holding onto context from a different branch of your thinking.
+
+---
+
+## deploying
+
+don't wait until sunday to deploy. deploy early, deploy after every iteration that touches the frontend.
+
+**first deploy (do this once, after your first frontend iteration works on localhost):**
+
+step 1 — deploy convex to production:
+
+```bash
+npx convex deploy
+```
+
+this creates a production deployment separate from your `npx convex dev` instance. it will give you a `CONVEX_DEPLOY_KEY` and a production URL. save both.
+
+step 2 — set env vars in vercel *before* your first frontend deploy:
+
+```bash
+# the production convex URL (so your frontend talks to prod, not dev)
+vercel env add NEXT_PUBLIC_CONVEX_URL
+# paste the production URL from step 1
+
+# the deploy key (so convex deploys automatically with your frontend)
+vercel env add CONVEX_DEPLOY_KEY
+# paste the deploy key from step 1
+```
+
+or set both in the vercel dashboard under your project's environment variables. do this before running `vercel --prod` — env var changes only apply to new deployments.
+
+step 3 — deploy the frontend:
+
+```bash
+vercel --prod
+```
+
+**after that, every deploy is:**
+
+```bash
+npx convex deploy && vercel --prod
+```
+
+one command. run it after each iteration that changes something visible. your demo link should always be live and current — not something you scramble to deploy sunday morning.
 
 ---
 
@@ -429,5 +604,5 @@ the taste — no dashboards, no sludge, artifact-first — is in [`style.md`](..
 
 ## next
 
-- pick a [starter](./starters/) (coming soon) or write your own feature doc from scratch.
+- starter templates are coming soon — for now, write your own feature doc from scratch using the template above.
 - wednesday 8pm kickoff. you lock your idea. that's when the first `docs/features/<name>.md` gets written.

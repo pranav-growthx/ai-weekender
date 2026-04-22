@@ -72,6 +72,10 @@ When the user opens review/feedback/notes files in the IDE immediately before gi
 Without it, models fill scaffolding slots (project rules, architecture decisions, conventions) with plausible-sounding specifics the user never said. With it, the model flags the gap for the user to fill. This pattern is generalizable to any "generate X scaffold for my project" prompt, not just CLAUDE.md.
 - The CLAUDE.md generation prompt in `working-with-ai.md` includes: "do not invent rules about things i haven't written down. if a rule should probably exist but you can't infer my preference, write a QUESTION marker and ask me at the end." This shifts the failure mode from confident-invented-rules to flagged-unknowns.
 
+### Review docs against the project's established patterns, not against absolute quality.
+When a project has conventions (skeleton, casing, voice, structure), the review's job is to surface *drift* from those conventions — not to grade the file as if it stood alone. A file can be technically fine and still read as off-pattern alongside its siblings. Leading with drift > leading with taste lets the user fix the highest-leverage inconsistencies first.
+- `codex-setup.md` review surfaced pattern drift as the top issues: missing prereq/time/troubleshooting skeleton that every other setup doc uses, capitalization inconsistent with the rest of `resources/` ("Codex" vs "claude code"), dangling "skip the Claude login step" instruction that doesn't map to how `01-tools-and-claude.md` is structured. Absolute-quality issues (OpenAI link labels, vague "logged in" verify) were ranked minor. Structurally lining up with siblings was the 80% fix.
+
 ## Known gaps
 
 - Current layout after user renames: `start-here.md` (index), `quick-setup.md` (advanced one-pager, was `cheatsheet.md`), `codex-setup.md` (new, codex alternative), `working-with-ai.md` (new, this session), `setup/01-tools-and-claude.md` (was `01-brew-and-tools.md`), `setup/02-github.md`, `setup/03-vercel.md`, `setup/04-convex-project.md`, plus one-shot scripts.
@@ -81,3 +85,4 @@ Without it, models fill scaffolding slots (project rules, architecture decisions
 - `connectors.md` is no longer called out as a required bucket — subsumed by the iteration-based feature-doc workflow (you list real apis in "dependencies"). Retire unless explicit list is still wanted.
 - PowerShell script still not run on a real Windows box. Bash script passes `bash -n` and is `curl | bash`-safe.
 - `start-here.md` (index) has not been updated to link to `working-with-ai.md` — would be a one-line edit.
+- `codex-setup.md` reviewed but not fixed. Top drift: missing prereq/time/troubleshooting skeleton, inconsistent lowercase casing, dangling "skip Claude login" instruction, sandbox-modes section too heavy for setup day.
