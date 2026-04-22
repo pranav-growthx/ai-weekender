@@ -1,8 +1,8 @@
 # working with ai
 
-how to actually drive claude code (or codex) across the sprint without getting "one-prompt'd" into the wrong thing. this is the working pattern for the weekender.
+how to actually drive claude code (or codex) across the sprint without getting "one-prompt'd" into the wrong thing. this is a working pattern for buildathons.
 
-**prereq:** you finished [setup](./setup/01-tools-and-claude.md) and you have a `~/weekender` folder with convex running.
+**prereq:** you finished [setup](./setup/01-tools-and-claude.md) and you have a `~/buildathon` folder with convex running.
 
 **time to read:** 10 mins. it will save you 3 hours.
 
@@ -24,7 +24,7 @@ the fix isn't a better prompt. it's a different unit of work.
 
 that's the whole pattern.
 
-it's copied from how pranav's teams ship internal projects (`junior`, `hiring-platform`). it scales from a 4-hour sprint to a 4-week build.
+it scales from a 4-hour sprint to a 4-week build.
 
 ---
 
@@ -44,7 +44,7 @@ repeat until you have a demo.
 
 ## if you don't have an idea yet
 
-don't skip the ideation step. if you show up wednesday without a locked idea, start here before you touch code:
+don't skip the ideation step. if you show up without a locked idea, start here before you touch code:
 
 ```
 let's do ideation. i'll answer four questions:
@@ -62,10 +62,10 @@ the feature doc's `## problem` section is where these answers land. once that's 
 
 ## your project layout
 
-inside your `~/weekender` folder, add this:
+inside your `~/buildathon` folder, add this:
 
 ```
-weekender/
+buildathon/
 ├── CLAUDE.md                 # rules for claude code in this project (see section below)
 ├── docs/
 │   └── features/
@@ -76,7 +76,7 @@ weekender/
 └── .env.local
 ```
 
-you only need one feature doc at the start. add more as the project grows. most weekender projects ship with 1–2 feature docs total.
+you only need one feature doc at the start. add more as the project grows. most buildathon projects ship with 1–2 feature docs total.
 
 the feature docs are **not** throwaway. they are the thing that keeps the sprint on rails. open them in your editor next to the terminal.
 
@@ -153,14 +153,14 @@ how you'll know it worked. concrete, runnable, 30 seconds to check.
 everything this iteration is not. list the specific things you're *not* doing.
 ```
 
-examples, tuned for a weekender-shaped project:
+examples, tuned for a buildathon-shaped project:
 
 ### good iteration 0
 
 ```md
-### iteration 0: pull my last 30 github commits into a .json file (~30 min)
+### iteration 0: pull the last 30 github commits into a .json file (~30 min)
 
-prove github api works with my token. no ui, no styling, no storage.
+prove the github api works with a token. no ui, no styling, no storage.
 
 **what it adds:**
 - a node script at `scripts/fetch-commits.ts`
@@ -283,7 +283,7 @@ explain what this file does in 3 sentences. what's the input, what's the output,
 what's the main function?
 ```
 
-this is how you learn. the weekender isn't about shipping a black box — it's about building something you understand well enough to change on your own next week.
+this is how you learn. the buildathon isn't about shipping a black box — it's about building something you understand well enough to change on your own next week.
 
 ### 4. verify against the `test:` line
 
@@ -291,7 +291,7 @@ after each chunk, run the test from the iteration doc. if it passes, commit. if 
 
 ### 5. commit between iterations, not inside them
 
-one iteration, one commit, one-line message: `iteration 1: week-summary script works end-to-end`. this becomes your demo narrative on sunday.
+one iteration, one commit, one-line message: `iteration 1: week-summary script works end-to-end`. this becomes your demo narrative.
 
 ---
 
@@ -410,13 +410,13 @@ derived from feature docs. list the iterations that must be done before others.
 
 ### the critical rules section is the real work
 
-this is where taste goes. examples of rules worth writing, in pranav's voice:
+this is where project taste goes. examples of rules worth writing:
 
 - **no dashboards.** the output is the artifact, not a metrics wall.
 - **one call site = inline.** don't extract helpers for a single caller. extract on the second caller.
 - **convex for all data.** no rest endpoints, no next.js api routes for anything stateful.
 - **defers are defers.** if an iteration says defers X, do not add X. do not suggest adding X.
-- **specific data > generic copy.** "₹47,000 standup cost" beats "expensive meetings". always.
+- **specific data > generic copy.** "$470 meeting cost" beats "expensive meetings". always.
 - **no new dependencies without approval.** every `npm install` must be called out first.
 - **convex schema first.** define the table in `convex/schema.ts` before writing mutations or queries against it. no ad-hoc `db.insert()` calls into undefined tables.
 - **no REST endpoints.** convex queries and mutations replace `fetch("/api/...")`. if claude creates a next.js api route for data, delete it and use a convex function instead.
@@ -454,10 +454,10 @@ the "QUESTION marker" line is the important one. it stops the model from guessin
 
 ## bad prompts → good prompts
 
-these show up constantly in weekender-shaped sprints. the "bad" version is what you'll type at 10pm when you're tired. the "good" version is what actually moves the needle.
+these show up constantly in buildathon-shaped sprints. the "bad" version is what people type when they're tired. the "good" version is what actually moves the needle.
 
 **starting a feature**
-- ❌ "build me a note-taking app that connects to my calendar"
+- ❌ "build a note-taking app that connects to a calendar"
 - ✅ "read docs/features/notes.md. propose iteration 0 in 3 bullets. no code."
 
 **asking for visual polish**
@@ -500,7 +500,7 @@ these show up constantly in weekender-shaped sprints. the "bad" version is what 
 
 ## when it goes sideways
 
-watch for these. they are the weekender-killers.
+watch for these. they are the buildathon-killers.
 
 **the sludge signs:**
 - "let me also add a summary / dashboard / settings page"
@@ -537,7 +537,7 @@ start a fresh claude session. hand it the feature doc again. it was probably hol
 
 ## deploying
 
-don't wait until sunday to deploy. deploy early, deploy after every iteration that touches the frontend.
+don't wait until demo day to deploy. deploy early, deploy after every iteration that touches the frontend.
 
 **first deploy (do this once, after your first frontend iteration works on localhost):**
 
@@ -575,7 +575,7 @@ vercel --prod
 npx convex deploy && vercel --prod
 ```
 
-one command. run it after each iteration that changes something visible. your demo link should always be live and current — not something you scramble to deploy sunday morning.
+one command. run it after each iteration that changes something visible. your demo link should always be live and current — not something you scramble to deploy on demo day.
 
 ---
 
@@ -594,15 +594,15 @@ pin this somewhere visible:
 
 ---
 
-## where this came from
+## why this exists
 
-the iteration-based structure is lifted from internal growthx projects (`junior`, `hiring-platform`). it scales from a 4-hour hack to a 4-week product build.
+the iteration-based structure keeps AI-assisted builds scoped, testable, and demoable. it scales from a 4-hour sprint to a 4-week product build.
 
-the taste — no dashboards, no sludge, artifact-first — is in [`style.md`](../style.md). if a session starts slipping, open that file and re-read the "what he rejects" section. it's a fast recalibration.
+the taste is simple: no dashboards by default, no sludge, artifact-first. if a session starts slipping, re-read the feature doc's `defers` and `cut list`.
 
 ---
 
 ## next
 
 - starter templates are coming soon — for now, write your own feature doc from scratch using the template above.
-- wednesday 8pm kickoff. you lock your idea. that's when the first `docs/features/<name>.md` gets written.
+- kickoff: lock the idea and write the first `docs/features/<name>.md`.

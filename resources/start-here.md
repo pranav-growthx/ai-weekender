@@ -1,4 +1,4 @@
-# start here — ai weekender
+# start here — buildathon
 
 four short guides. do them in order. total time ~30–45 mins, mostly waiting for things to download.
 

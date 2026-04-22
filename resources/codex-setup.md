@@ -1,4 +1,4 @@
-# codex setup — ai weekender
+# codex setup — buildathon
 
 use this if your track uses Codex instead of Claude Code.
 
@@ -46,7 +46,7 @@ it should say you're logged in.
 go to your sprint folder:
 
 ```bash
-cd ~/weekender
+cd ~/buildathon
 ```
 
 start Codex:
@@ -116,7 +116,7 @@ vercel whoami
 codex --version
 ```
 
-inside `~/weekender`, this should start the agent:
+inside `~/buildathon`, this should start the agent:
 
 ```bash
 codex

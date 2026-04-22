@@ -66,7 +66,7 @@ use arrow keys to select **`SSH`**, press `enter`.
 press `enter`. defaults to yes.
 
 ### q4: "Enter a passphrase for your new SSH key"
-press `enter` to leave it empty. (empty is fine for this week — you can add a passphrase later if you want.)
+press `enter` to leave it empty. (empty is fine for the buildathon — you can add a passphrase later if you want.)
 
 press `enter` again to confirm the empty passphrase.
 

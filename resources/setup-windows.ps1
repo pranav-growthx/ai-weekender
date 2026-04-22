@@ -1,4 +1,4 @@
-# AI Weekender — Quick Setup (Windows)
+# Buildathon — Quick Setup (Windows)
 # Run in PowerShell (as regular user, NOT admin — winget handles elevation):
 #   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 #   .\setup-windows.ps1
@@ -28,7 +28,7 @@ function Add-PathIfExists($path) {
 
 Write-Host ""
 Write-Info "========================================"
-Write-Info "   AI WEEKENDER SETUP (Windows)"
+Write-Info "   BUILDATHON SETUP (Windows)"
 Write-Info "========================================"
 
 # Track installs

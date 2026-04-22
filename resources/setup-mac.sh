@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# AI Weekender — Quick Setup (macOS)
-# Run with: curl -fsSL https://raw.githubusercontent.com/pranav-growthx/ai-weekender/main/resources/setup-mac.sh | bash
+# Buildathon — Quick Setup (macOS)
+# Run with: curl -fsSL https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/resources/setup-mac.sh | bash
 # Or: chmod +x setup-mac.sh && ./setup-mac.sh
 
 set -e
@@ -15,7 +15,7 @@ NC='\033[0m'
 
 echo ""
 echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}   AI WEEKENDER SETUP (macOS)${NC}"
+echo -e "${BLUE}   BUILDATHON SETUP (macOS)${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo ""
 

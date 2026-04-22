@@ -1,6 +1,6 @@
-# quick setup — ai weekender
+# quick setup — buildathon
 
-everything you need installed and logged into before wednesday 8pm. budget: 30–45 mins.
+everything you need installed and logged into before kickoff. budget: 30–45 mins.
 
 ## what we're installing
 
@@ -24,7 +24,7 @@ using Codex instead of Claude Code? use this for node, git, github, vercel, and 
 ### macos
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/pranav-growthx/ai-weekender/main/resources/setup-mac.sh -o setup-mac.sh
+curl -fsSL https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/resources/setup-mac.sh -o setup-mac.sh
 chmod +x setup-mac.sh
 ./setup-mac.sh
 ```
@@ -45,7 +45,7 @@ takes 5–15 mins depending on what's already installed.
 ### windows
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/pranav-growthx/ai-weekender/main/resources/setup-windows.ps1 -OutFile setup-windows.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/resources/setup-windows.ps1 -OutFile setup-windows.ps1
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\setup-windows.ps1
 ```
@@ -134,7 +134,7 @@ vercel whoami
 convex is per-project, so you'll log in the first time you run it inside a project:
 
 ```bash
-mkdir weekender && cd weekender
+mkdir buildathon && cd buildathon
 npm init -y
 npm install convex
 npx convex dev
@@ -203,4 +203,4 @@ brew, winget, or npm will fail with permission errors. use a personal machine. b
 
 ## what's next
 
-once all nine checks pass in step 4, you're ready. wednesday 8pm we lock ideas.
+once all nine checks pass in step 4, you're ready for kickoff.
