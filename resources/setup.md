@@ -1,196 +1,22 @@
 # setup — ai weekender
 
-everything you need installed and logged into before wednesday 8pm. budget: 30–45 mins.
+four short guides. do them in order. total time ~30–45 mins, mostly waiting for things to download.
 
-## what we're installing
+if you've shipped code before and want the one-page version, see [`cheatsheet.md`](./cheatsheet.md) or run the one-shot installer: [`setup-mac.sh`](./setup-mac.sh) / [`setup-windows.ps1`](./setup-windows.ps1).
 
-| tool | what it does | why |
-|---|---|---|
-| homebrew (mac) / winget (win) | package manager | install everything else from one place |
-| node.js (LTS) | javascript runtime + npm | most of your stack runs on node |
-| python 3 | scripting, scraping, glue | for anything node can't do cleanly |
-| git | version control | nothing ships without it |
-| github cli (`gh`) | github from the terminal | clone, push, PRs, issues without leaving the shell |
-| claude code (`claude`) **or** codex | ai pair-programmer in your terminal | this is who actually writes most of the code |
-| vercel cli (`vercel`) | deploy web apps | your frontend/backend go live here |
-| convex | realtime backend + database | no-sql + functions + auth without writing your own backend |
+## the four guides
 
-**not installed globally:** convex is pulled in per-project via `npm i convex`. one cli per project, not a system-wide binary.
+1. [**brew + tools**](./setup/01-brew-and-tools.md) — open terminal, install the package manager, node, python, git, and claude code. log in to claude. _15 mins._
+2. [**github + gh cli**](./setup/02-github.md) — make a github account, install the github cli, set up ssh auth. _10 mins._
+3. [**vercel + vercel cli**](./setup/03-vercel.md) — make a vercel account, install the cli, log in. _5 mins._
+4. [**project + convex**](./setup/04-convex-project.md) — create your first project folder, install convex in it, log in, see the dashboard. _10 mins._
 
-## step 1 — run the setup script
+each guide lists the ones before it as a prereq. don't skip ahead.
 
-### macos
+## before you start
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/<your-org>/ai-weekender/main/resources/setup-mac.sh -o setup-mac.sh
-chmod +x setup-mac.sh
-./setup-mac.sh
-```
+- do it in one sitting. it's easier to finish in one go than to pick up where you left off.
+- use the same email for github, vercel, and convex. saves "which account did i use" confusion later.
+- if a step fails, screenshot and post in the host channel. no dumb questions on setup day.
 
-or clone the repo and run `./resources/setup-mac.sh`.
-
-what happens:
-- xcode command line tools (prompts a popup — click install, wait)
-- homebrew
-- node, python, git
-- github cli
-- claude code + vercel cli (via npm global)
-- asks for your name + email for git config
-
-takes 5–15 mins depending on what's already installed.
-
-### windows
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\setup-windows.ps1
-```
-
-run in regular powershell — the script uses `winget`, which handles admin elevation on its own. do **not** run powershell-as-admin; npm global installs there go to the wrong place.
-
-if `winget` is missing: install "app installer" from the microsoft store, then re-run.
-
-after the script finishes, **close and reopen powershell** once so `claude` and `vercel` appear on your PATH.
-
-## step 2 — make accounts
-
-### github
-- signup: https://github.com/signup
-- use the email you'll put in git config
-- pick a username you'll live with; it's your public handle
-
-### vercel
-- go to https://vercel.com/signup
-- click **continue with github** — do not make a separate email/password account. vercel's github integration is the whole point; you want one identity.
-
-### convex
-- go to https://dashboard.convex.dev
-- click **sign in with github** — same reason as above.
-
-### anthropic / openai (for claude code or codex)
-- **claude code:** you'll log in inside the cli in step 3. if you already have a claude max plan, that account works — no separate anthropic console setup needed.
-- **codex (alternative):** sign up at https://platform.openai.com. make sure you have pro access before the event.
-
-**pick one** — claude code or codex. you don't need both. the rest of this doc assumes claude code.
-
-## step 3 — link your accounts
-
-### github cli (ssh, not https)
-
-ssh is faster at auth, doesn't prompt for tokens, and plays cleaner with `gh` for the whole weekend.
-
-```bash
-gh auth login
-```
-
-answer the prompts:
-1. **what account?** → `github.com`
-2. **protocol?** → `SSH`
-3. **upload your ssh public key?** → `Yes` (if it asks you to generate a key, say yes; leave the passphrase empty for speed, or add one and use `ssh-agent`)
-4. **how to authenticate?** → `Login with a web browser`
-5. copy the one-time code, press enter, paste it in the browser, authorize
-
-verify:
-```bash
-gh auth status
-ssh -T git@github.com
-```
-
-`ssh -T git@github.com` should say "Hi `<username>`! You've successfully authenticated".
-
-### claude code
-
-```bash
-claude
-```
-
-first run opens a browser for login. use your anthropic max account. once logged in, you can `/exit` and re-enter any directory to start coding.
-
-sanity check:
-```bash
-claude --version
-```
-
-### vercel
-
-```bash
-vercel login
-```
-
-choose **continue with github** — matches the account you made in step 2.
-
-verify:
-```bash
-vercel whoami
-```
-
-### convex
-
-convex is per-project, so you'll log in the first time you run it inside a project:
-
-```bash
-mkdir weekender-scratch && cd weekender-scratch
-npm init -y
-npm install convex
-npx convex dev
-```
-
-first run opens a browser — sign in with github. convex creates a dev deployment and wires a `.env.local` for you. you can delete this scratch folder afterward; the point is to get `~/.convex` authenticated on this machine.
-
-## step 4 — verify the whole chain
-
-paste this into your terminal. every line should print a version, not an error:
-
-```bash
-node --version
-npm --version
-python3 --version      # windows: python --version
-git --version
-gh --version
-claude --version
-vercel --version
-gh auth status
-vercel whoami
-```
-
-if all nine return clean, you're done.
-
-## troubleshooting
-
-**`command not found: claude` (or `vercel`) right after install**
-open a new terminal window. npm global installs only appear on the PATH of shells started after the install.
-
-**`npm install -g` fails with EACCES on mac**
-don't `sudo`. fix npm's prefix:
-```bash
-mkdir -p ~/.npm-global
-npm config set prefix ~/.npm-global
-echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.zprofile
-source ~/.zprofile
-```
-then re-run the install.
-
-**windows: `claude` installed but not found**
-check `npm config get prefix` — that folder should be on your PATH. if not:
-```powershell
-$npmPath = npm config get prefix
-[Environment]::SetEnvironmentVariable("Path", "$env:Path;$npmPath", "User")
-```
-then restart powershell.
-
-**`gh auth login` hangs on ssh step**
-cancel it, then generate an ssh key manually:
-```bash
-ssh-keygen -t ed25519 -C "your-email@example.com"
-```
-press enter through the prompts. then re-run `gh auth login` and choose "upload existing key".
-
-**`npx convex dev` says "not logged in"**
-run `npx convex login` explicitly, then re-run `npx convex dev`.
-
-**corporate laptop / MDM blocking installs**
-brew, winget, or npm will fail with permission errors. use a personal machine. buildathon is not worth debugging your work IT.
-
-## what's next
-
-once all nine checks pass in step 4, you're ready. wednesday 8pm we lock ideas. between now and then, open `resources/` and skim `working-with-ai.md` so you know how to drive claude code on day one.
+start with [guide 1 → brew + tools](./setup/01-brew-and-tools.md).

@@ -32,9 +32,34 @@ The traps that bite users are almost entirely in the mismatch between platforms 
 "Install these tools" is ambiguous: users default to `npm i -g` everywhere, which produces phantom version mismatches between dev and prod. Being explicit prevents a class of confusion before it happens.
 - Convex is listed as a required tool but installed per-project via `npm i convex` + `npx convex dev`, not globally. Called out in the "what we're installing" table with a dedicated line so users don't try `npm i -g convex`.
 
+### Scripts distributed via `curl | bash` (or `irm | iex`) can't use interactive `read` without redirecting from `/dev/tty`.
+When a script is piped from curl, stdin is the pipe itself — not the terminal. `read` will consume the remaining script bytes or hang silently instead of waiting for the user. This is a silent failure, not a loud one.
+- `setup-mac.sh` originally used `read -r` and `read -p "..." VAR` for the Xcode-CLT wait prompt and git-config prompts. Worked fine under `./setup-mac.sh`; would hang under `curl … | bash`. Fix: `read -r < /dev/tty` and `read -r -p "..." VAR < /dev/tty`. PowerShell's `Read-Host` is unaffected — it always hits the console directly.
+
+### "Dumb it down" usually means structural rewrite, not word substitution. Keep the expert version as a sibling doc.
+A doc written for a skill level has implicit assumptions baked into its *shape*, not just its vocabulary — sections that exist, things that go unsaid, what's in a table vs prose, what "troubleshooting" looks like. Rewriting for a lower skill level often means different structure, and the original is still valuable as a cheatsheet for higher-skill readers. Keeping both avoids picking a loser.
+- `setup.md` (intermediate: table of tools, `EACCES` troubleshooting, SSH mentioned once) was renamed to `cheatsheet.md`. New beginner `setup.md` opens with "what is a terminal", explicit keystrokes, password-is-invisible-as-you-type reassurance, jargon defined at first use, failure-state framing ("if red text scrolls, screenshot and post"). Same facts, totally different shape.
+
+### For beginner-facing setup docs, describe expected output and re-run safety up front.
+Beginners in a failure state assume they've broken something permanent. Two defaults short-circuit most panic: (1) tell them what success looks like before each command ("you'll see SETUP COMPLETE in blue"), so they can self-verify; (2) tell them upfront that the script is idempotent and safe to re-run.
+- Beginner `setup.md` includes "password won't show characters as you type — that's normal", "close and reopen powershell, new tools won't show up in the current window", and "the script is safe to re-run — it skips anything already installed" as first-class content, not buried in troubleshooting.
+
+### When splitting a linear walkthrough into multiple docs, give each a standalone skeleton: prereq + time + next-doc at top, verify checklist + next-doc at bottom.
+A user landing on doc 3 via a direct link needs to know what doc 1 and 2 covered. A user finishing doc 3 needs an unambiguous "go here next" — otherwise they stop. Bookending every doc with the same scaffolding turns a split into a sequence instead of a pile.
+- Split the beginner setup from one 10KB file into four ~4KB files under `resources/setup/`. Each doc opens with "**prereq:** [link to previous], **time:** N mins, **next:** [link to next]" and closes with a verification checklist + next-doc link + scoped "if something broke" section. Cross-links all point forward.
+
+### End setup with a real artifact, not a throwaway.
+If setup forces the user to create something (a project folder, a config, a test deployment), consider making it the *real* thing they'll use day one. Same work, higher payoff, one fewer context switch at kickoff.
+- Original convex login flow had users `mkdir weekender-scratch && cd weekender-scratch && ... && rm -rf weekender-scratch` — purely to authenticate. Rewrote as "create `~/weekender`, run `npx convex dev`, you now have a working project skeleton for Wednesday 8pm". Login is a side effect of the real task.
+
+### After any rename, grep for references before considering it done.
+Rename operations leave dangling pointers that compile/run fine but are wrong. This is a silent-failure class; the old string still "works," it just doesn't mean what it used to.
+- Scripts had footers echoing `Open setup.md and follow the 'Link your accounts' section.` After renaming `setup.md` → `cheatsheet.md`, the string still ran without error but pointed to a file where that section no longer existed. Caught only on explicit post-rename re-check.
+
 ## Known gaps
 
-- `resources/` has setup scripts + `setup.md` only. Four buckets still unwritten: connectors, working-with-ai (referenced from `setup.md`'s "what's next"), starters, ship+demo.
-- `setup.md` contains a `<your-org>/ai-weekender` placeholder raw-url that needs swapping to the real repo path before publishing.
-- Script installs Claude Code only. Codex users get account-creation instructions but no install command. Leaves a fork in the doc to resolve if Codex is meant to be equally supported.
-- PowerShell script wasn't linted locally (no `pwsh` on this machine); bash script passes `bash -n`. First Windows user to run it is the real test.
+- `resources/setup.md` is now an index, beginner content split into `resources/setup/01-brew-and-tools.md`, `02-github.md`, `03-vercel.md`, `04-convex-project.md`. Advanced path: `cheatsheet.md` + `setup-mac.sh` / `setup-windows.ps1`.
+- `<your-org>/ai-weekender` placeholder raw-url still in `cheatsheet.md` — needs swapping to the real repo path before publishing. Beginner guides don't reference the scripts, so they're placeholder-free.
+- Three buckets still unwritten: connectors, working-with-ai, starters, ship+demo.
+- Script installs Claude Code only. Codex users get account-creation instructions but no install command. Fork in the doc remains unresolved.
+- PowerShell script still not run on a real Windows box. Bash script passes `bash -n` and is `curl | bash`-safe.

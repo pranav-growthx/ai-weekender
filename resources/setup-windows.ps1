@@ -179,7 +179,7 @@ Write-Host "  Email: $(git config --global user.email)"
 
 Write-Host ""
 Write-Info "Next: account linking"
-Write-Host "  Open setup.md and follow the 'Link your accounts' section."
+Write-Host "  Open cheatsheet.md and follow the 'Link your accounts' section."
 Write-Host "  You'll log into: GitHub (SSH), Claude Code, Vercel, Convex."
 Write-Host ""
 Write-Host "You're ready to build." -ForegroundColor Green

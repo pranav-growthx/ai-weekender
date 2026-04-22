@@ -37,7 +37,7 @@ if ! xcode-select -p &> /dev/null; then
     xcode-select --install
     echo -e "${YELLOW}A popup appeared. Click 'Install' and wait for it to finish.${NC}"
     echo "Press ENTER when installation is done..."
-    read -r
+    read -r < /dev/tty
 else
     echo -e "${GREEN}✓ Xcode Command Line Tools already installed${NC}"
 fi
@@ -166,7 +166,7 @@ GIT_EMAIL=$(git config --global user.email 2>/dev/null || echo "")
 
 if [[ -z "$GIT_NAME" ]]; then
     echo -e "${YELLOW}Git name not set.${NC}"
-    read -p "Enter your name (for git commits): " INPUT_NAME
+    read -r -p "Enter your name (for git commits): " INPUT_NAME < /dev/tty
     git config --global user.name "$INPUT_NAME"
     echo -e "${GREEN}✓ Git name set to: $INPUT_NAME${NC}"
 else
@@ -175,7 +175,7 @@ fi
 
 if [[ -z "$GIT_EMAIL" ]]; then
     echo -e "${YELLOW}Git email not set.${NC}"
-    read -p "Enter your email (for git commits): " INPUT_EMAIL
+    read -r -p "Enter your email (for git commits): " INPUT_EMAIL < /dev/tty
     git config --global user.email "$INPUT_EMAIL"
     echo -e "${GREEN}✓ Git email set to: $INPUT_EMAIL${NC}"
 else
@@ -222,7 +222,7 @@ echo "  Email: $(git config --global user.email)"
 echo ""
 
 echo -e "${BLUE}Next: account linking${NC}"
-echo "  Open setup.md and follow the 'Link your accounts' section."
+echo "  Open cheatsheet.md and follow the 'Link your accounts' section."
 echo "  You'll log into: GitHub (SSH), Claude Code, Vercel, Convex."
 echo ""
 echo -e "${GREEN}You're ready to build.${NC}"
