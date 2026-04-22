@@ -2,7 +2,7 @@
 
 creates a github account, installs the github cli, and sets up ssh auth so you can push code without typing passwords all week.
 
-**prereq:** [guide 1](./01-brew-and-tools.md) done (you have brew/winget + git).
+**prereq:** [guide 1](./01-tools-and-claude.md) done (you have brew/winget + git).
 **time:** ~10 mins.
 **next:** [guide 3 → vercel + vercel cli](./03-vercel.md)
 

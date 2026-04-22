@@ -1,4 +1,4 @@
-# setup — ai weekender
+# quick setup — ai weekender
 
 everything you need installed and logged into before wednesday 8pm. budget: 30–45 mins.
 
@@ -11,18 +11,20 @@ everything you need installed and logged into before wednesday 8pm. budget: 30�
 | python 3 | scripting, scraping, glue | for anything node can't do cleanly |
 | git | version control | nothing ships without it |
 | github cli (`gh`) | github from the terminal | clone, push, PRs, issues without leaving the shell |
-| claude code (`claude`) **or** codex | ai pair-programmer in your terminal | this is who actually writes most of the code |
+| claude code (`claude`) | ai pair-programmer in your terminal | this is who actually writes most of the code |
 | vercel cli (`vercel`) | deploy web apps | your frontend/backend go live here |
 | convex | realtime backend + database | no-sql + functions + auth without writing your own backend |
 
 **not installed globally:** convex is pulled in per-project via `npm i convex`. one cli per project, not a system-wide binary.
+
+using Codex instead of Claude Code? use this for node, git, github, vercel, and convex, then follow [`codex-setup.md`](./codex-setup.md) for the coding agent.
 
 ## step 1 — run the setup script
 
 ### macos
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<your-org>/ai-weekender/main/resources/setup-mac.sh -o setup-mac.sh
+curl -fsSL https://raw.githubusercontent.com/pranav-growthx/ai-weekender/main/resources/setup-mac.sh -o setup-mac.sh
 chmod +x setup-mac.sh
 ./setup-mac.sh
 ```
@@ -43,9 +45,12 @@ takes 5–15 mins depending on what's already installed.
 ### windows
 
 ```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/pranav-growthx/ai-weekender/main/resources/setup-windows.ps1 -OutFile setup-windows.ps1
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\setup-windows.ps1
 ```
+
+or clone the repo and run `.\resources\setup-windows.ps1`.
 
 run in regular powershell — the script uses `winget`, which handles admin elevation on its own. do **not** run powershell-as-admin; npm global installs there go to the wrong place.
 
@@ -68,11 +73,10 @@ after the script finishes, **close and reopen powershell** once so `claude` and 
 - go to https://dashboard.convex.dev
 - click **sign in with github** — same reason as above.
 
-### anthropic / openai (for claude code or codex)
+### anthropic
 - **claude code:** you'll log in inside the cli in step 3. if you already have a claude max plan, that account works — no separate anthropic console setup needed.
-- **codex (alternative):** sign up at https://platform.openai.com. make sure you have pro access before the event.
 
-**pick one** — claude code or codex. you don't need both. the rest of this doc assumes claude code.
+Codex users: skip the Claude login if you do not have Claude access. use [`codex-setup.md`](./codex-setup.md) for the coding agent.
 
 ## step 3 — link your accounts
 
@@ -130,13 +134,13 @@ vercel whoami
 convex is per-project, so you'll log in the first time you run it inside a project:
 
 ```bash
-mkdir weekender-scratch && cd weekender-scratch
+mkdir weekender && cd weekender
 npm init -y
 npm install convex
 npx convex dev
 ```
 
-first run opens a browser — sign in with github. convex creates a dev deployment and wires a `.env.local` for you. you can delete this scratch folder afterward; the point is to get `~/.convex` authenticated on this machine.
+first run opens a browser — sign in with github. convex creates a dev deployment and wires a `.env.local` for you. this is your real sprint folder, same as guide 4 in the beginner setup.
 
 ## step 4 — verify the whole chain
 
@@ -159,7 +163,14 @@ if all nine return clean, you're done.
 ## troubleshooting
 
 **`command not found: claude` (or `vercel`) right after install**
-open a new terminal window. npm global installs only appear on the PATH of shells started after the install.
+open a new terminal window. new PATH entries only appear in shells started after the install.
+
+**mac: `claude` still not found after reopening terminal**
+```bash
+echo 'export PATH="$HOME/.claude/local/bin:$PATH"' >> ~/.zprofile
+source ~/.zprofile
+```
+then run `claude --version`.
 
 **`npm install -g` fails with EACCES on mac**
 don't `sudo`. fix npm's prefix:
@@ -172,10 +183,8 @@ source ~/.zprofile
 then re-run the install.
 
 **windows: `claude` installed but not found**
-check `npm config get prefix` — that folder should be on your PATH. if not:
 ```powershell
-$npmPath = npm config get prefix
-[Environment]::SetEnvironmentVariable("Path", "$env:Path;$npmPath", "User")
+[Environment]::SetEnvironmentVariable("Path", "$env:Path;$env:USERPROFILE\.claude\local\bin", "User")
 ```
 then restart powershell.
 
@@ -194,4 +203,4 @@ brew, winget, or npm will fail with permission errors. use a personal machine. b
 
 ## what's next
 
-once all nine checks pass in step 4, you're ready. wednesday 8pm we lock ideas. between now and then, open `resources/` and skim `working-with-ai.md` so you know how to drive claude code on day one.
+once all nine checks pass in step 4, you're ready. wednesday 8pm we lock ideas.

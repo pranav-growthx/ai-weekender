@@ -2,7 +2,7 @@
 
 creates a vercel account, installs the cli, logs you in. vercel is where your web app goes live later in the sprint.
 
-**prereq:** [guide 1](./01-brew-and-tools.md) done (you have npm) + [guide 2](./02-github.md) done (you have a github account).
+**prereq:** [guide 1](./01-tools-and-claude.md) done (you have npm) + [guide 2](./02-github.md) done (you have a github account).
 **time:** ~5 mins.
 **next:** [guide 4 → project + convex](./04-convex-project.md)
 
@@ -94,7 +94,7 @@ if both — move on.
 ## if something broke
 
 **`npm install -g vercel` fails with EACCES (mac)**
-don't use sudo. see the npm-prefix fix in [guide 1 troubleshooting](./01-brew-and-tools.md#if-something-broke). then re-run.
+don't use sudo. see the npm-prefix fix in [guide 1 troubleshooting](./01-tools-and-claude.md#if-something-broke). then re-run.
 
 **`vercel` command not found right after install**
 close the terminal, open a new one.

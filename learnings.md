@@ -60,11 +60,24 @@ Rename operations leave dangling pointers that compile/run fine but are wrong. T
 When you adopt `curl … | bash` from an upstream tool into your own automation, two things bite if you skip reading the script: (a) the installer may be platform-specific even if the URL looks generic, so "use X" silently drops half your users; (b) the installer's output location is almost always outside the current shell's PATH, so your script's next step ("run claude --version") fails on a fresh install even though install itself succeeded.
 - User said "use `curl -fsSL https://claude.ai/install.sh | bash`." Pulled the script — bash-only. Checked for `install.ps1` at the same host — it existed, so I used it for Windows instead of silently breaking that path. Read the installer tail, found install target `~/.claude/local/bin` (mac) / `%USERPROFILE%\.claude\local\bin` (win), added in-session PATH export after invoking the installer so the verification step later in the same script actually finds `claude`.
 
+### User-opened IDE files right before a task are spec, not context.
+When the user opens review/feedback/notes files in the IDE immediately before giving you a prompt, those files are the *constraint* on the work you're about to do — read them before starting, not after. Treating them as optional context produces generic output that misses the reason the user dropped them in front of you.
+- User opened `feedback.md` and `resources-review.md` via IDE signals before asking me to build `working-with-ai.md`. Both contained the exact shape-spec for the doc (field manual, not prompt guide; specific section list; tone warnings). Had I skipped them and worked from the prompt alone, I'd have produced a neutral how-to-use-AI doc instead of an opinionated weekender-flavored field manual.
+
+### When extracting a pattern from prior art, ask the subagent for verbatim templates — not summaries.
+"Describe this pattern" yields prose that can't be transplanted. "Quote section headers verbatim, paste the full template block, read at least two examples and extract the skeleton" yields a template you can copy into the new doc. Transplantable > summarizable.
+- Delegated to Explore agent to pull the iteration-based doc structure from `~/Projects/junior/` and `~/Projects/hiring-platform/`. Explicit instructions: "quote section headers verbatim", "paste the iteration template", "read at least 2 full iteration docs per project so you can tell me the template accurately, not paraphrase." Got back the exact skeleton (Problem / Full Vision / Dependencies / Iterations / Shortcuts / Cut List, plus the `### Iteration N: Title (~time)` + What-it-adds + Test + Defers inner shape) in a form I could transplant into `working-with-ai.md` without re-inventing.
+
+### AI-generation prompts should include a "mark uncertainties as questions" escape hatch.
+Without it, models fill scaffolding slots (project rules, architecture decisions, conventions) with plausible-sounding specifics the user never said. With it, the model flags the gap for the user to fill. This pattern is generalizable to any "generate X scaffold for my project" prompt, not just CLAUDE.md.
+- The CLAUDE.md generation prompt in `working-with-ai.md` includes: "do not invent rules about things i haven't written down. if a rule should probably exist but you can't infer my preference, write a QUESTION marker and ask me at the end." This shifts the failure mode from confident-invented-rules to flagged-unknowns.
+
 ## Known gaps
 
-- `resources/setup.md` is now an index, beginner content split into `resources/setup/01-brew-and-tools.md`, `02-github.md`, `03-vercel.md`, `04-convex-project.md`. Advanced path: `cheatsheet.md` + `setup-mac.sh` / `setup-windows.ps1`.
-- Claude Code now installed via native installer (`claude.ai/install.sh` on mac, `claude.ai/install.ps1` on win) in all four files; npm-prefix troubleshooting replaced with native-PATH troubleshooting.
-- `<your-org>/ai-weekender` placeholder raw-url still in `cheatsheet.md` — needs swapping to the real repo path before publishing.
-- Four buckets still unwritten: connectors, working-with-ai, starters, ship+demo.
-- Script installs Claude Code only. Codex users get account-creation instructions but no install command. Fork in the doc remains unresolved.
+- Current layout after user renames: `start-here.md` (index), `quick-setup.md` (advanced one-pager, was `cheatsheet.md`), `codex-setup.md` (new, codex alternative), `working-with-ai.md` (new, this session), `setup/01-tools-and-claude.md` (was `01-brew-and-tools.md`), `setup/02-github.md`, `setup/03-vercel.md`, `setup/04-convex-project.md`, plus one-shot scripts.
+- `working-with-ai.md` teaches the iteration-based doc pattern (feature doc template + iteration template) and CLAUDE.md generation in one file. Forward-references `./starters/` which doesn't yet exist.
+- `<your-org>/ai-weekender` placeholder raw-url still in `quick-setup.md` — needs swapping to the real repo path before publishing.
+- Two buckets remain: starters (3 strong templates per resources-review), ship+demo.
+- `connectors.md` is no longer called out as a required bucket — subsumed by the iteration-based feature-doc workflow (you list real apis in "dependencies"). Retire unless explicit list is still wanted.
 - PowerShell script still not run on a real Windows box. Bash script passes `bash -n` and is `curl | bash`-safe.
+- `start-here.md` (index) has not been updated to link to `working-with-ai.md` — would be a one-line edit.

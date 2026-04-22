@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # AI Weekender — Quick Setup (macOS)
-# Run with: curl -fsSL [raw-url] | bash
+# Run with: curl -fsSL https://raw.githubusercontent.com/pranav-growthx/ai-weekender/main/resources/setup-mac.sh | bash
 # Or: chmod +x setup-mac.sh && ./setup-mac.sh
 
 set -e
@@ -224,7 +224,7 @@ echo "  Email: $(git config --global user.email)"
 echo ""
 
 echo -e "${BLUE}Next: account linking${NC}"
-echo "  Open cheatsheet.md and follow the 'Link your accounts' section."
+echo "  Open quick-setup.md in the repo and follow the 'Link your accounts' section."
 echo "  You'll log into: GitHub (SSH), Claude Code, Vercel, Convex."
 echo ""
 echo -e "${GREEN}You're ready to build.${NC}"

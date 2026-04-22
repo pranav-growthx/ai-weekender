@@ -1,4 +1,4 @@
-# setup 1/4 — brew + tools
+# setup 1/4 — tools + claude code
 
 installs the package manager + node, python, git, claude code.
 

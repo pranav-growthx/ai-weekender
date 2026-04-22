@@ -20,6 +20,12 @@ function Refresh-Path {
     $env:Path = "$machine;$user"
 }
 
+function Add-PathIfExists($path) {
+    if ((Test-Path $path) -and ($env:Path -notlike "*$path*")) {
+        $env:Path = "$env:Path;$path"
+    }
+}
+
 Write-Host ""
 Write-Info "========================================"
 Write-Info "   AI WEEKENDER SETUP (Windows)"
@@ -102,9 +108,9 @@ Write-Section "[6/8] Checking Claude Code..."
 if (-not (Has-Command "claude")) {
     Write-Host "Installing Claude Code (native installer)..."
     Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression
-    # Pick up claude in this session if the installer added it to a new PATH dir
-    $env:Path += ";$env:USERPROFILE\.claude\local\bin"
     Refresh-Path
+    # Pick up claude in this session even before a fresh PowerShell window.
+    Add-PathIfExists "$env:USERPROFILE\.claude\local\bin"
     $installed.Claude = $true
     Write-Ok "Claude Code installed"
 } else {
@@ -119,6 +125,10 @@ if (-not (Has-Command "vercel")) {
     npm install -g vercel
     $installed.Vercel = $true
     Refresh-Path
+    try {
+        $npmPrefix = npm config get prefix
+        Add-PathIfExists $npmPrefix
+    } catch {}
     Write-Ok "Vercel CLI installed"
 } else {
     Write-Ok "Vercel CLI already installed"
@@ -164,8 +174,16 @@ try { Write-Host "  npm:      $(npm --version)" } catch {}
 try { Write-Host "  Python:   $(python --version)" } catch {}
 try { Write-Host "  Git:      $(git --version)" } catch {}
 try { Write-Host "  gh:       $(gh --version | Select-Object -First 1)" } catch {}
-try { Write-Host "  claude:   installed" } catch {}
-try { Write-Host "  vercel:   installed" } catch {}
+if (Has-Command "claude") {
+    try { Write-Host "  claude:   $(claude --version)" } catch { Write-Host "  claude:   found, version check failed" }
+} else {
+    Write-Host "  claude:   not found on PATH - reopen PowerShell and run claude --version" -ForegroundColor Yellow
+}
+if (Has-Command "vercel") {
+    try { Write-Host "  vercel:   $(vercel --version)" } catch { Write-Host "  vercel:   found, version check failed" }
+} else {
+    Write-Host "  vercel:   not found on PATH - reopen PowerShell and run vercel --version" -ForegroundColor Yellow
+}
 
 Write-Host ""
 if ($installed.Values -contains $true) {
@@ -182,7 +200,7 @@ Write-Host "  Email: $(git config --global user.email)"
 
 Write-Host ""
 Write-Info "Next: account linking"
-Write-Host "  Open cheatsheet.md and follow the 'Link your accounts' section."
+Write-Host "  Open quick-setup.md in the repo and follow the 'Link your accounts' section."
 Write-Host "  You'll log into: GitHub (SSH), Claude Code, Vercel, Convex."
 Write-Host ""
 Write-Host "You're ready to build." -ForegroundColor Green

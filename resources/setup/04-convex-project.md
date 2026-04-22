@@ -2,7 +2,7 @@
 
 creates your first project folder, installs convex in it, logs in, and spins up a dev backend you can see in your browser. when you finish this guide, you have a real project ready for wednesday 8pm.
 
-**prereq:** [guides 1](./01-brew-and-tools.md), [2](./02-github.md), [3](./03-vercel.md) all done.
+**prereq:** [guides 1](./01-tools-and-claude.md), [2](./02-github.md), [3](./03-vercel.md) all done.
 **time:** ~10 mins.
 **next:** the kickoff. wednesday 8pm.
 
