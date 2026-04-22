@@ -8,6 +8,8 @@ how to actually drive claude code (or codex) across the sprint without getting "
 
 **using codex?** most of this applies — iterations, feature docs, the scope discipline. where claude code uses `CLAUDE.md`, codex uses `AGENTS.md` (same format, different filename — codex reads `AGENTS.md` from the project root). `/clear` becomes exit + restart. these equivalents are noted inline. see [codex setup](./codex-setup.md) for full tool differences.
 
+**using voice?** set up [wispr flow](./wispr-flow-setup.md). longer prompts are easier to speak than type, as long as you keep them structured.
+
 ---
 
 ## why this way

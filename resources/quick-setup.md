@@ -19,6 +19,8 @@ everything you need installed and logged into before kickoff. budget: 30–45 mi
 
 using Codex instead of Claude Code? use this for node, git, github, vercel, and convex, then follow [`codex-setup.md`](./codex-setup.md) for the coding agent.
 
+want to speak instead of type? follow [`wispr-flow-setup.md`](./wispr-flow-setup.md) after this.
+
 ## step 1 — run the setup script
 
 ### macos
@@ -204,3 +206,5 @@ brew, winget, or npm will fail with permission errors. use a personal machine. b
 ## what's next
 
 once all nine checks pass in step 4, you're ready for kickoff.
+
+optional but useful: set up [wispr flow](./wispr-flow-setup.md) so you can dictate prompts instead of typing everything.

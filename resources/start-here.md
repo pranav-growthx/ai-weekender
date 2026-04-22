@@ -6,6 +6,8 @@ if you've shipped code before and want the fast version, see [`quick-setup.md`](
 
 using Codex instead of Claude Code? use the same setup for node, git, github, vercel, and convex, then follow [`codex-setup.md`](./codex-setup.md) for the coding agent.
 
+want to speak instead of type? after the main setup, follow [`wispr-flow-setup.md`](./wispr-flow-setup.md).
+
 ## the four guides
 
 1. [**tools + claude code**](./setup/01-tools-and-claude.md) — open terminal, install the package manager, node, python, git, and claude code. _15 mins._
@@ -22,3 +24,5 @@ each guide lists the ones before it as a prereq. don't skip ahead.
 - if a step fails, screenshot and post in the host channel. no dumb questions on setup day.
 
 start with [guide 1 → tools + claude code](./setup/01-tools-and-claude.md).
+
+after guide 4, do [wispr flow setup](./wispr-flow-setup.md) if you want voice dictation for prompts.
