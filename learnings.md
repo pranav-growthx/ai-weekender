@@ -56,10 +56,15 @@ If setup forces the user to create something (a project folder, a config, a test
 Rename operations leave dangling pointers that compile/run fine but are wrong. This is a silent-failure class; the old string still "works," it just doesn't mean what it used to.
 - Scripts had footers echoing `Open setup.md and follow the 'Link your accounts' section.` After renaming `setup.md` → `cheatsheet.md`, the string still ran without error but pointed to a file where that section no longer existed. Caught only on explicit post-rename re-check.
 
+### Inspect third-party installers before wrapping them — check platform coverage AND install location.
+When you adopt `curl … | bash` from an upstream tool into your own automation, two things bite if you skip reading the script: (a) the installer may be platform-specific even if the URL looks generic, so "use X" silently drops half your users; (b) the installer's output location is almost always outside the current shell's PATH, so your script's next step ("run claude --version") fails on a fresh install even though install itself succeeded.
+- User said "use `curl -fsSL https://claude.ai/install.sh | bash`." Pulled the script — bash-only. Checked for `install.ps1` at the same host — it existed, so I used it for Windows instead of silently breaking that path. Read the installer tail, found install target `~/.claude/local/bin` (mac) / `%USERPROFILE%\.claude\local\bin` (win), added in-session PATH export after invoking the installer so the verification step later in the same script actually finds `claude`.
+
 ## Known gaps
 
 - `resources/setup.md` is now an index, beginner content split into `resources/setup/01-brew-and-tools.md`, `02-github.md`, `03-vercel.md`, `04-convex-project.md`. Advanced path: `cheatsheet.md` + `setup-mac.sh` / `setup-windows.ps1`.
-- `<your-org>/ai-weekender` placeholder raw-url still in `cheatsheet.md` — needs swapping to the real repo path before publishing. Beginner guides don't reference the scripts, so they're placeholder-free.
-- Three buckets still unwritten: connectors, working-with-ai, starters, ship+demo.
+- Claude Code now installed via native installer (`claude.ai/install.sh` on mac, `claude.ai/install.ps1` on win) in all four files; npm-prefix troubleshooting replaced with native-PATH troubleshooting.
+- `<your-org>/ai-weekender` placeholder raw-url still in `cheatsheet.md` — needs swapping to the real repo path before publishing.
+- Four buckets still unwritten: connectors, working-with-ai, starters, ship+demo.
 - Script installs Claude Code only. Codex users get account-creation instructions but no install command. Fork in the doc remains unresolved.
 - PowerShell script still not run on a real Windows box. Bash script passes `bash -n` and is `curl | bash`-safe.

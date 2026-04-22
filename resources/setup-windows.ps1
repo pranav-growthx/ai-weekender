@@ -100,9 +100,12 @@ if (-not (Has-Command "gh")) {
 # ----------------------------
 Write-Section "[6/8] Checking Claude Code..."
 if (-not (Has-Command "claude")) {
-    npm install -g "@anthropic-ai/claude-code"
-    $installed.Claude = $true
+    Write-Host "Installing Claude Code (native installer)..."
+    Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression
+    # Pick up claude in this session if the installer added it to a new PATH dir
+    $env:Path += ";$env:USERPROFILE\.claude\local\bin"
     Refresh-Path
+    $installed.Claude = $true
     Write-Ok "Claude Code installed"
 } else {
     Write-Ok "Claude Code already installed"

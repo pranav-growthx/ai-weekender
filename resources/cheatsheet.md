@@ -34,7 +34,8 @@ what happens:
 - homebrew
 - node, python, git
 - github cli
-- claude code + vercel cli (via npm global)
+- claude code (via native installer at `claude.ai/install.sh`)
+- vercel cli (via npm global)
 - asks for your name + email for git config
 
 takes 5–15 mins depending on what's already installed.

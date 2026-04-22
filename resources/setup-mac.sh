@@ -131,8 +131,10 @@ fi
 echo ""
 echo -e "${YELLOW}[7/9] Checking Claude Code...${NC}"
 if ! command -v claude &> /dev/null; then
-    echo "Installing Claude Code..."
-    npm install -g @anthropic-ai/claude-code
+    echo "Installing Claude Code (native installer)..."
+    curl -fsSL https://claude.ai/install.sh | bash
+    # Pick up claude in this session if the installer added it to a new PATH dir
+    export PATH="$HOME/.claude/local/bin:$PATH"
     INSTALLED_CLAUDE=true
     echo -e "${GREEN}✓ Claude Code installed${NC}"
 else

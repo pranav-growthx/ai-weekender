@@ -206,15 +206,23 @@ both should print what you entered.
 
 the ai pair-programmer in your terminal. this is who writes most of your code during the sprint.
 
-install (same on mac and windows):
+this uses the official native installer, not npm. it's a single binary — faster to start, no node dependency at install time.
+
+**mac:**
 
 ```
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-**windows users:** if this fails with a permissions error, close powershell and reopen it — but do **not** open it as administrator. if it still fails, see troubleshooting at the bottom.
+**windows:**
 
-**windows users:** after install, close powershell and open a new window before running `claude`.
+```
+irm https://claude.ai/install.ps1 | iex
+```
+
+either one downloads the right build for your machine, verifies it, and installs the `claude` command. takes 30–60 seconds.
+
+**after install, close the terminal and open a new one.** the installer adds `claude` to your PATH; new terminals pick that up, existing ones don't.
 
 ### log in
 
@@ -260,19 +268,25 @@ six version numbers, no "command not found". if yes — move on.
 
 ## if something broke
 
-**mac: "permission denied" or "EACCES" on `npm install -g`**
-don't use `sudo`. paste this instead:
-```
-mkdir -p ~/.npm-global && npm config set prefix ~/.npm-global && echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.zprofile && source ~/.zprofile
-```
-then re-run the `npm install -g @anthropic-ai/claude-code` step.
+**`claude` installed but "command not found" / "not recognized"**
+close the terminal, open a new one. the installer updates PATH but only new terminals see it.
 
-**windows: `claude` installed but "not recognized"**
-close powershell, open a new one. if still missing:
+**mac: still not found after reopening terminal**
+paste:
 ```
-$npmPath = npm config get prefix; [Environment]::SetEnvironmentVariable("Path", "$env:Path;$npmPath", "User")
+echo 'export PATH="$HOME/.claude/local/bin:$PATH"' >> ~/.zprofile && source ~/.zprofile
 ```
-then close and reopen powershell one more time.
+then run `claude --version`.
+
+**windows: still not found after reopening powershell**
+paste:
+```
+[Environment]::SetEnvironmentVariable("Path", "$env:Path;$env:USERPROFILE\.claude\local\bin", "User")
+```
+close powershell and reopen one more time.
+
+**`curl -fsSL https://claude.ai/install.sh` exits with "curl: not found" (mac)**
+very old mac without curl — install it via brew: `brew install curl`, then re-run.
 
 **`brew install` or `winget install` fails mid-way**
 close the terminal, open a new one, run the same command again. these installers are safe to re-run.
