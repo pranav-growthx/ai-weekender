@@ -9,7 +9,7 @@ one prompt does your setup. ~5 mins of manual work, then claude drives the rest.
 ## the shape
 
 1. open terminal + install claude code — manual, ~5 mins
-2. paste one prompt — claude installs everything else, walks you through signups, sets up your project
+2. paste one prompt — claude installs everything else, walks you through signups, and logs you into github + vercel
 
 accounts are still your job (claude can't sign up for you). everything else is automated.
 
@@ -58,7 +58,7 @@ irm https://claude.ai/install.ps1 | iex
 
 takes ~30–60 seconds. when it finishes, **close the terminal and open a new one.** the installer adds `claude` to your PATH; only new terminals see it.
 
-> **on codex instead?** install codex via `npm install -g @openai/codex` (node must already be installed — if it isn't, skip ahead to step 4, paste the prompt, and claude… wait, you don't have claude either. in that case: use claude code. codex support requires node first, which is a chicken-and-egg for a true beginner.) if you already have node, codex works and the prompt below runs identically — just start the session with `codex` instead of `claude` in step 3.
+> **using codex instead?** this beginner setup path assumes claude code because it installs node before codex is available. if you already have node installed, use the manual codex guide in [`old/codex-setup.md`](./old/codex-setup.md).
 
 ---
 
@@ -81,7 +81,7 @@ once the browser says you're logged in, come back to the terminal. you'll see a 
 copy everything inside the code block below (all of it — it's long). paste it into claude at the `>` prompt. press enter.
 
 ````
-you are helping me set up my laptop for the ai weekender buildathon. i am a beginner — treat me as someone with ~zero terminal experience. be patient, explain what each command does in one short sentence before running it, and pause whenever i need to click a browser, enter a password, or type input.
+you are helping me set up my laptop for a buildathon. i am a beginner — treat me as someone with ~zero terminal experience. be patient, explain what each command does in one short sentence before running it, and pause whenever i need to click a browser, enter a password, or type input.
 
 **how to work:**
 - do one numbered section at a time. don't batch.
@@ -128,19 +128,13 @@ you are helping me set up my laptop for the ai weekender buildathon. i am a begi
    - login: `vercel login`, i'll pick "continue with github", wait for browser auth
    - verify: `vercel whoami`
 
-7. **project + convex.**
-   - create `~/buildathon` if missing, `cd` into it
-   - `npm init -y`
-   - `npm install convex`
-   - `npx convex dev` — interactive. walk me through the prompts: pick "a new project", suggest name `buildathon-app`, use my personal team. once you see "✔ Provisioned a dev deployment" and "Convex functions ready!", stop the process with `ctrl+c`. the one-time setup is done — we'll restart convex when we actually build.
-
-8. **final verify.** run this block:
+7. **final verify.** run this block:
    - mac: `node --version && npm --version && python3 --version && git --version && gh --version && vercel --version && gh auth status && vercel whoami`
    - windows: same commands, separated with `;`, and use `python` instead of `python3`
    if every line prints a version or auth status with no errors, say "setup complete" and remind me:
-   - my project lives in `~/buildathon`
-   - when i start building, i'll run `npx convex dev` in one terminal and my frontend dev server in another
-   - `.env.local` has my convex secrets — never commit that file
+   - every tool is installed and logged in
+   - my convex account is ready, but the project folder doesn't exist yet — we'll scaffold that at kickoff as the first build step
+   - if i want to test claude now, `cd` anywhere and just type `claude` to start a session
 
 let's go. tell me which OS you detected, then start section 1.
 ````
@@ -153,7 +147,7 @@ claude will pause roughly 3 times. each is expected:
 
 1. **mac password for homebrew** (section 1). type your mac login password. the screen won't show anything as you type — that's normal, not broken.
 2. **account creation** (section 4). claude can't sign up for you. it hands you back to the browser for ~3 mins, then you say "done" and it resumes.
-3. **browser auth for github/vercel/convex** (sections 5, 6, 7). claude will give you a code or a link, you authorize in the browser, come back, say "done".
+3. **browser auth for github and vercel** (sections 5, 6). claude shows you a code or a link, you authorize in the browser, come back, say "done".
 
 between pauses, claude keeps moving. read what it says before each command — you don't have to approve every line, but you should understand what's happening.
 
@@ -162,13 +156,14 @@ between pauses, claude keeps moving. read what it says before each command — y
 ## when setup is complete
 
 you'll have:
-- `~/buildathon` — your working project folder
-- github logged in with ssh
+- all tools installed: node, python, git, gh, vercel cli
+- git configured with your name and email
+- github logged in over ssh
 - vercel logged in
-- convex deployment provisioned and ready to restart
+- a convex account (the project itself gets scaffolded on kickoff day, not now)
 - every tool verified with `--version`
 
-close that terminal window. wednesday 8pm is the kickoff. you'll open a fresh terminal, `cd ~/buildathon`, and start building.
+close the terminal. at kickoff, you'll open a fresh terminal, start claude, and scaffold the project as your first build step. you're done for now.
 
 ---
 
